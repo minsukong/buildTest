@@ -1,1 +1,0 @@
-import{j as t}from"./iframe-BJCqelJP.js";import{c as s}from"./utils-Bk382tBs.js";function o({className:e,...n}){return t.jsx("kbd",{className:s("inline-flex h-5 min-w-5 items-center justify-center rounded-sm bg-muted px-1 align-middle font-sans text-sm leading-none text-muted-foreground",e),...n})}o.__docgenInfo={description:"",methods:[],displayName:"Kbd"};export{o as K};

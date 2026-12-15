@@ -1,2 +1,0 @@
-import{r as t}from"./iframe-BJCqelJP.js";function l({level:e,...a}){return t.createElement(`h${e}`,a)}l.__docgenInfo={description:`수준에 맞는 h1~h6을 그립니다. 렌더 중에 태그 이름으로 컴포넌트를 만들지 않도록
-(react-hooks/static-components) 고정된 컴포넌트 하나로 둡니다.`,methods:[],displayName:"Heading",props:{level:{required:!0,tsType:{name:"union",raw:"1 | 2 | 3 | 4 | 5 | 6",elements:[{name:"literal",value:"1"},{name:"literal",value:"2"},{name:"literal",value:"3"},{name:"literal",value:"4"},{name:"literal",value:"5"},{name:"literal",value:"6"}]},description:""}}};export{l as H};
