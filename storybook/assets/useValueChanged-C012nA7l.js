@@ -1,0 +1,1 @@
+import{r as o}from"./iframe-BJCqelJP.js";import{c as s,u as c}from"./floating-ui.utils.dom-fdL_FqU1.js";function f(e,a){const r=o.useRef(e),t=s(a);c(()=>{r.current!==e&&t(r.current),r.current=e},[e,t])}export{f as u};

@@ -1,0 +1,1 @@
+.auth-story-home-indicator,body:has([data-auth-review]) [data-slot=drawer-panel]:after{content:"";display:block;flex:0 0 34px;background:linear-gradient(var(--color-foreground) 0 0) center bottom 8px / 134px 5px no-repeat;clip-path:inset(0 round 3px)}._adult_1xvw9_1{background-color:#e3f2fd}._foreign_1xvw9_2{background-color:#e8f5e9}._child_1xvw9_3{background-color:#fff3e0}

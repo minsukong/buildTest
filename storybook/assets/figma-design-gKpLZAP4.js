@@ -1,0 +1,1 @@
+const e="https://www.figma.com/design/1Qe6U3JD2oHDmofvcKr4ho/lounge";function i(n,t){return{type:"figma",url:`${e}?node-id=${n}`,...t?{name:t}:{}}}function g(...n){return n.length===1?i(n[0][0],n[0][1]):n.map(([t,o])=>i(t,o))}export{g as a,i as f};
