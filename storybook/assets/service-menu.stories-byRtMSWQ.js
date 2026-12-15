@@ -1,0 +1,16 @@
+import{j as m}from"./iframe-BIn2ZaAT.js";import{S as c}from"./service-menu-BRl2XBBC.js";import{f as u,a as o}from"./figma-design-gKpLZAP4.js";import"./preload-helper-PPVm8Dsz.js";import"./utils-Bk382tBs.js";import"./icon-D-pRfrLA.js";import"./createLucideIcon-CYXUgMgu.js";import"./plus-8hGqjsbc.js";import"./heart-DtB2EeQe.js";import"./swiper-DdLRhfyz.js";/* empty css                  */const{userEvent:g,within:d}=__STORYBOOK_MODULE_TEST__,l={title:"Components/S/Service Menu",component:c,tags:["autodocs"],args:{items:[{label:"공항라운지",href:"#lounge",service:"lounge",badge:"인기"},{label:"공항다이닝",href:"#dining",service:"dining"},{label:"공항리무진",href:"#limousine",service:"limousine"},{label:"공항직통열차",href:"#train",service:"train"},{label:"더라운지eSIM",href:"#esim",service:"esim",badge:"New",badgeTone:"red"},{label:"패스트트랙",href:"#fast-track",service:"fast-track"},{label:"투어/티켓",href:"#tour",service:"tour"},{label:"호텔브런치",href:"#brunch",service:"brunch"},{label:"골프커피",href:"#golf-coffee",service:"golf-coffee"},{label:"공항커피",href:"#airport-coffee",service:"airport-coffee"},{label:"공항발렛",href:"#valet",service:"valet"},{label:"다락휴 호텔",href:"#hotel",service:"hotel"}]},parameters:{design:u("5843-6653","Service Menu · 컴포넌트 가이드"),contentWidth:375}},n={},r={render:()=>m.jsx(c,{items:l.args.items.filter(e=>e.service==="lounge")})},s={render:()=>m.jsx(c,{items:l.args.items.filter(e=>e.service==="dining")})},a={render:()=>m.jsx(c,{items:l.args.items.filter(e=>e.service==="esim")})},t={},i={play:async({canvasElement:e})=>{const p=d(e);await g.click(p.getByRole("button",{name:"서비스 2페이지"}))}};r.parameters={...r.parameters,design:o(["5843-6675","공항라운지"])};s.parameters={...s.parameters,design:o(["5843-6688","공항다이닝"])};a.parameters={...a.parameters,design:o(["5843-6696","더라운지 eSIM"])};t.parameters={...t.parameters,design:o(["5851-16001","서비스 메뉴 · 1페이지"])};i.parameters={...i.parameters,design:o(["5851-16142","서비스 메뉴 · 2페이지"])};const y=["Default","Lounge","Dining","Esim","FirstPage","SecondPage"];n.parameters={...n.parameters,docs:{...n.parameters?.docs,source:{originalSource:"{}",...n.parameters?.docs?.source}}};r.parameters={...r.parameters,docs:{...r.parameters?.docs,source:{originalSource:`{
+  render: () => <ServiceMenu items={meta.args.items.filter(item => item.service === "lounge")} />
+}`,...r.parameters?.docs?.source}}};s.parameters={...s.parameters,docs:{...s.parameters?.docs,source:{originalSource:`{
+  render: () => <ServiceMenu items={meta.args.items.filter(item => item.service === "dining")} />
+}`,...s.parameters?.docs?.source}}};a.parameters={...a.parameters,docs:{...a.parameters?.docs,source:{originalSource:`{
+  render: () => <ServiceMenu items={meta.args.items.filter(item => item.service === "esim")} />
+}`,...a.parameters?.docs?.source}}};t.parameters={...t.parameters,docs:{...t.parameters?.docs,source:{originalSource:"{}",...t.parameters?.docs?.source}}};i.parameters={...i.parameters,docs:{...i.parameters?.docs,source:{originalSource:`{
+  play: async ({
+    canvasElement
+  }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByRole("button", {
+      name: "서비스 2페이지"
+    }));
+  }
+}`,...i.parameters?.docs?.source}}};export{n as Default,s as Dining,a as Esim,t as FirstPage,r as Lounge,i as SecondPage,y as __namedExportsOrder,l as default};

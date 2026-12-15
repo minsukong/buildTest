@@ -1,0 +1,10 @@
+import{j as e,r as i}from"./iframe-BIn2ZaAT.js";import{c as u}from"./utils-Bk382tBs.js";import{f as d,a as l}from"./figma-design-gKpLZAP4.js";import"./preload-helper-PPVm8Dsz.js";function m({className:a,...t}){return e.jsx("progress",{className:u("lounge-progress",a),...t})}m.__docgenInfo={description:"",methods:[],displayName:"Progress"};function n({value:a}){return e.jsxs("div",{className:"grid w-full max-w-96 gap-3",children:[e.jsxs("div",{className:"flex justify-between gap-2 text-sm font-medium",children:[e.jsx("span",{children:"Upload progress"}),e.jsxs("span",{children:[a,"%"]})]}),e.jsx("div",{className:"flex h-3 items-center",children:e.jsx(m,{"aria-label":"업로드 진행률",value:a,max:100})})]})}const j={title:"Components/P–R/Progress",tags:["autodocs"],parameters:{design:d("5843-5767","Progress · 컴포넌트 가이드"),docs:{description:{component:"진행 레이블과 값 아래에 완료된 비율을 표시합니다."}}}},r={render:()=>e.jsx(n,{value:66})},o={render:()=>e.jsx(n,{value:100})},s={render:function(){const[t,c]=i.useState(66);return e.jsxs("div",{className:"grid max-w-96 gap-4",children:[e.jsx(n,{value:t}),e.jsx("input",{type:"range","aria-label":"진행률",value:t,onChange:p=>c(Number(p.target.value))})]})}};r.parameters={...r.parameters,design:l(["5843-5791","Group"])};s.parameters={...s.parameters,design:l(["5851-15015","외부 상태로 제어"])};const C=["Default","Complete","Controlled"];r.parameters={...r.parameters,docs:{...r.parameters?.docs,source:{originalSource:`{
+  render: () => <Example value={66} />
+}`,...r.parameters?.docs?.source}}};o.parameters={...o.parameters,docs:{...o.parameters?.docs,source:{originalSource:`{
+  render: () => <Example value={100} />
+}`,...o.parameters?.docs?.source}}};s.parameters={...s.parameters,docs:{...s.parameters?.docs,source:{originalSource:`{
+  render: function ControlledProgress() {
+    const [value, setValue] = useState(66);
+    return <div className="grid max-w-96 gap-4"><Example value={value} /><input type="range" aria-label="진행률" value={value} onChange={event => setValue(Number(event.target.value))} /></div>;
+  }
+}`,...s.parameters?.docs?.source}}};export{o as Complete,s as Controlled,r as Default,C as __namedExportsOrder,j as default};
