@@ -1,4 +1,4 @@
 :HL["/buildTest/_next/static/chunks/3savv3k46-l-x.css","style"]
 :HC["/",""]
 :HL["/buildTest/_next/static/chunks/3dutnikh78hn_.css","style"]
-0:{"tree":{"name":"","param":null,"prefetchHints":20,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}},"staleTime":300,"buildId":"i_G9oSUX5mQcHjeWyOp4z"}
+0:{"tree":{"name":"","param":null,"prefetchHints":20,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}},"staleTime":300,"buildId":"O9dfABmDIZ5RSlVt_L06S"}
