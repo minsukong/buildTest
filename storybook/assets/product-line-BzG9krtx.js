@@ -1,0 +1,12 @@
+import{j as e}from"./iframe-mvuPDFBi.js";import{a as s}from"./product-display-CKa7HaMY.js";import{c as t}from"./utils-Bk382tBs.js";function i({src:r,artwork:n=!1,overlay:a}){return e.jsx("span",{"aria-hidden":a?void 0:!0,className:t("relative grid size-21.25 shrink-0 place-items-center overflow-hidden rounded-sm bg-center bg-no-repeat",n?"bg-contain":"bg-cover"),style:{backgroundImage:`url("${r}")`},children:a&&e.jsxs(e.Fragment,{children:[e.jsx("span",{"aria-hidden":!0,className:"absolute inset-0 bg-black/60"}),e.jsx("span",{className:"relative",children:a})]})})}function l({product:r,headingLevel:n=3}){const a=`h${n}`;return e.jsxs("div",{className:"flex min-w-0 flex-1 gap-3",children:[e.jsx(i,{src:r.image,artwork:r.artwork}),e.jsxs("div",{className:"flex min-w-0 flex-1 flex-col",children:[e.jsx(a,{className:"text-base leading-normal break-keep",children:r.name}),e.jsx(s,{className:"mt-auto",price:r.price,originalPrice:r.originalPrice,discount:r.discount}),r.notice&&e.jsxs("p",{className:"text-xs leading-normal text-destructive",children:["※ ",r.notice]})]})]})}i.__docgenInfo={description:"85px 상품 사진. overlay는 사진 위 상태 표시(미사용·사용)입니다.",methods:[],displayName:"ProductThumb",props:{src:{required:!0,tsType:{name:"string"},description:""},artwork:{required:!1,tsType:{name:"boolean"},description:"",defaultValue:{value:"false",computed:!1}},overlay:{required:!1,tsType:{name:"ReactNode"},description:""}}};l.__docgenInfo={description:"장바구니·주문서의 상품 한 줄(사진 + 이름 + 가격)",methods:[],displayName:"ProductLine",props:{product:{required:!0,tsType:{name:"signature",type:"object",raw:`{
+  id: string;
+  name: string;
+  image: string;
+  /** 사진이 아니라 배경 없는 그림(리무진, eSIM)이면 자르지 않습니다. */
+  artwork?: boolean;
+  price: number;
+  originalPrice?: number;
+  discount?: string;
+  /** 빨간 안내 한 줄: "구매수량이 제한된 상품" */
+  notice?: string;
+}`,signature:{properties:[{key:"id",value:{name:"string",required:!0}},{key:"name",value:{name:"string",required:!0}},{key:"image",value:{name:"string",required:!0}},{key:"artwork",value:{name:"boolean",required:!1},description:"사진이 아니라 배경 없는 그림(리무진, eSIM)이면 자르지 않습니다."},{key:"price",value:{name:"number",required:!0}},{key:"originalPrice",value:{name:"number",required:!1}},{key:"discount",value:{name:"string",required:!1}},{key:"notice",value:{name:"string",required:!1},description:'빨간 안내 한 줄: "구매수량이 제한된 상품"'}]}},description:""},headingLevel:{required:!1,tsType:{name:"union",raw:"2 | 3",elements:[{name:"literal",value:"2"},{name:"literal",value:"3"}]},description:"",defaultValue:{value:"3",computed:!1}}}};export{i as P,l as a};
