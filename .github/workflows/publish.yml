@@ -1,0 +1,89 @@
+# lounge-docs main을 빌드해 이 저장소의 GitHub Pages에 게시합니다.
+# - 자동: kong PC에서 lounge-docs main을 push하면 build-request 브랜치에 요청 커밋이 올라와 실행됩니다.
+# - 수동: Actions > Publish from lounge-docs > Run workflow
+# 빌드가 실패하면 게시하지 않으므로 기존 화면이 그대로 남습니다.
+name: Publish from lounge-docs
+
+on:
+  push:
+    branches: [build-request]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Get lounge-docs main
+        uses: actions/checkout@v7
+        with:
+          repository: minsukong/lounge-docs
+          ref: main
+          path: source
+          persist-credentials: false
+
+      - name: Get published site
+        uses: actions/checkout@v7
+        with:
+          ref: main
+          path: site
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: source/front-end/package-lock.json
+
+      - name: Install
+        working-directory: source/front-end
+        run: npm ci --no-audit --no-fund
+
+      - name: Build preview
+        working-directory: source/front-end
+        env:
+          LOUNGE_PREVIEW_BASE_PATH: /buildTest
+        run: npm run build:preview
+
+      - name: Build Storybook
+        working-directory: source/front-end
+        run: npm run build-storybook
+
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          sha=$(git -C source rev-parse HEAD)
+          preview=source/front-end/web/dist/preview
+          storybook=source/front-end/packages/ui/storybook-static
+          test -f "$preview/index.html"
+          test -f "$storybook/index.html"
+          # 저장소 설정과 안내 파일만 남기고 이전 결과물을 새 결과물로 바꿉니다.
+          find site -mindepth 1 -maxdepth 1 \
+            ! -name .git ! -name .github ! -name .gitattributes ! -name .nojekyll ! -name README.md \
+            -exec rm -rf {} +
+          cp -R "$preview/." site/
+          mkdir site/storybook
+          cp -R "$storybook/." site/storybook/
+          echo "$sha" > site/review-version.txt
+          cd site
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Already published: $sha" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git config user.name 'Lounge UI builds'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -q -m "Publish Lounge UI from lounge-docs $sha"
+          git push origin HEAD:main
+          # GITHUB_TOKEN으로 push하면 Pages 빌드가 자동으로 시작되지 않아 직접 요청합니다.
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+          echo "Published $sha" >> "$GITHUB_STEP_SUMMARY"
