@@ -1,1 +1,0 @@
-import{j as o}from"./iframe-mvuPDFBi.js";import{f as t}from"./figma-design-r11OZ9PX.js";import{a}from"./app-layout-Bg8zGaUR.js";const l="h-full supports-[height:100dvh]:h-full";function p(e,r,s){return{layout:"fullscreen",ia:s,design:t([e,r])}}const i=e=>o.jsx(a,{children:e()});i.__docgenInfo={description:"",methods:[],displayName:"deviceDecorator"};export{l as a,i as d,p as s};
